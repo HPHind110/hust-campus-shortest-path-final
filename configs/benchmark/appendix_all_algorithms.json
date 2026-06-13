@@ -1,0 +1,48 @@
+{
+  "experiment_name": "appendix_all_algorithms",
+  "description": "Appendix benchmark for all Dijkstra learning variants.",
+  "output_root": "experiments/benchmark_runs",
+
+  "seed": 123,
+  "trials": 3,
+
+  "query": {
+    "strategy": "fixed_far_and_random",
+    "query_count": 5
+  },
+
+  "algorithms": [
+    "dijkstra_naive",
+    "dijkstra_frontier",
+    "dijkstra_sorted_frontier",
+    "dijkstra_slow_pq",
+    "dijkstra_binary_heap",
+    "dijkstra_lazy_heap",
+    "dijkstra_heapq",
+    "dijkstra_fibonacci_heap"
+  ],
+
+  "skip_rules": {
+    "max_vertices_for_slow_algorithms": 1000,
+    "max_vertices_for_matrix": 800,
+    "max_vertices_for_fibonacci": 1000
+  },
+
+  "datasets": [
+    {
+      "name": "sparse_random_appendix",
+      "type": "sparse_random",
+      "enabled": true,
+      "vertex_sizes": [50, 100, 500, 1000],
+      "edge_factors": [3, 5],
+      "representations": ["adjacency_list"]
+    },
+    {
+      "name": "grid_appendix",
+      "type": "grid",
+      "enabled": true,
+      "sizes": [[10, 10], [20, 20]],
+      "representations": ["adjacency_list"]
+    }
+  ]
+}

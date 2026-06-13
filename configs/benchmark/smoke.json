@@ -1,0 +1,60 @@
+{
+  "experiment_name": "smoke",
+  "description": "Small smoke test for benchmark integration and correctness checks.",
+  "output_root": "experiments/benchmark_runs",
+
+  "seed": 42,
+  "trials": 1,
+
+  "query": {
+    "strategy": "fixed_far_and_random",
+    "query_count": 1
+  },
+
+  "algorithms": [
+    "dijkstra_naive",
+    "dijkstra_binary_heap",
+    "dijkstra_lazy_heap",
+    "dijkstra_heapq"
+  ],
+
+  "skip_rules": {
+    "max_vertices_for_slow_algorithms": 100,
+    "max_vertices_for_matrix": 100,
+    "max_vertices_for_fibonacci": 100
+  },
+
+  "datasets": [
+    {
+      "name": "hust_smoke",
+      "type": "hust",
+      "enabled": true,
+      "nodes_file": "data/hust_nodes.csv",
+      "edges_file": "data/hust_edges.csv",
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    },
+    {
+      "name": "sparse_smoke",
+      "type": "sparse_random",
+      "enabled": true,
+      "vertex_sizes": [12],
+      "edge_factors": [2],
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    },
+    {
+      "name": "grid_smoke",
+      "type": "grid",
+      "enabled": true,
+      "sizes": [[3, 3]],
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    },
+    {
+      "name": "dense_smoke",
+      "type": "dense",
+      "enabled": true,
+      "vertex_sizes": [12],
+      "densities": [0.2],
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    }
+  ]
+}

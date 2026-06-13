@@ -1,0 +1,49 @@
+{
+  "experiment_name": "graph_representation_only",
+  "description": "Benchmark adjacency list vs adjacency matrix using heapq Dijkstra.",
+  "output_root": "experiments/benchmark_runs",
+
+  "seed": 777,
+  "trials": 5,
+
+  "query": {
+    "strategy": "fixed_far_and_random",
+    "query_count": 10
+  },
+
+  "algorithms": [
+    "dijkstra_heapq"
+  ],
+
+  "skip_rules": {
+    "max_vertices_for_slow_algorithms": 3000,
+    "max_vertices_for_matrix": 1500,
+    "max_vertices_for_fibonacci": 1000
+  },
+
+  "datasets": [
+    {
+      "name": "sparse_random_graph_representation",
+      "type": "sparse_random",
+      "enabled": true,
+      "vertex_sizes": [100, 500, 1000, 3000, 5000],
+      "edge_factors": [3, 5, 10],
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    },
+    {
+      "name": "grid_graph_representation",
+      "type": "grid",
+      "enabled": true,
+      "sizes": [[10, 10], [20, 20], [40, 40], [60, 60]],
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    },
+    {
+      "name": "dense_graph_representation",
+      "type": "dense",
+      "enabled": true,
+      "vertex_sizes": [100, 200, 400],
+      "densities": [0.1, 0.2, 0.4],
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    }
+  ]
+}

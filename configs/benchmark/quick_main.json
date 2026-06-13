@@ -1,0 +1,60 @@
+{
+  "experiment_name": "quick_main",
+  "description": "Quick benchmark for main Dijkstra variants on small graphs.",
+  "output_root": "experiments/benchmark_runs",
+
+  "seed": 42,
+  "trials": 3,
+
+  "query": {
+    "strategy": "fixed_far_and_random",
+    "query_count": 5
+  },
+
+  "algorithms": [
+    "dijkstra_naive",
+    "dijkstra_binary_heap",
+    "dijkstra_lazy_heap",
+    "dijkstra_heapq"
+  ],
+
+  "skip_rules": {
+    "max_vertices_for_slow_algorithms": 1000,
+    "max_vertices_for_matrix": 1000,
+    "max_vertices_for_fibonacci": 1000
+  },
+
+  "datasets": [
+    {
+      "name": "hust_real",
+      "type": "hust",
+      "enabled": true,
+      "nodes_file": "data/hust_nodes.csv",
+      "edges_file": "data/hust_edges.csv",
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    },
+    {
+      "name": "sparse_random_small",
+      "type": "sparse_random",
+      "enabled": true,
+      "vertex_sizes": [100, 500, 1000],
+      "edge_factors": [3, 5],
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    },
+    {
+      "name": "grid_small",
+      "type": "grid",
+      "enabled": true,
+      "sizes": [[10, 10], [20, 20]],
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    },
+    {
+      "name": "dense_small",
+      "type": "dense",
+      "enabled": true,
+      "vertex_sizes": [100, 200],
+      "densities": [0.1],
+      "representations": ["adjacency_list", "adjacency_matrix"]
+    }
+  ]
+}
